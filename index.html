@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Extended Task Manager for Vistula University: tasks, categories, filters and live statistics powered by Supabase REST API."
+  >
+  <title>Extended Task Manager | Vistula University</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./supabase-client.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-title-group">
+        <p class="eyebrow">Vistula University &middot; Practical Assignment</p>
+        <h1>Extended Task Manager</h1>
+        <p class="student-badge">
+          Student ID: <span id="student-id">68899</span>
+        </p>
+      </div>
+      <nav aria-label="Primary" class="header-nav">
+        <a class="nav-link is-active" href="./index.html" aria-current="page">Tasks</a>
+        <a class="nav-link" href="./statistics.html">Statistics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container app-main" tabindex="-1">
+    <div id="status-message" class="status-message is-info" role="status" aria-live="polite">
+      Loading application...
+    </div>
+
+    <div class="workspace-grid">
+      <section class="card form-card" aria-labelledby="form-heading">
+        <div class="card-heading">
+          <div>
+            <h2 id="form-heading">Add a Task</h2>
+            <p class="card-subtitle">Create a task and assign it to a category.</p>
+          </div>
+        </div>
+
+        <form id="task-form" aria-labelledby="form-heading">
+          <div class="form-field">
+            <label for="task-title">
+              Task Title <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="task-title"
+              name="title"
+              required
+              maxlength="120"
+              placeholder="e.g., Finish the statistics page"
+              aria-describedby="task-title-hint"
+              enterkeyhint="next"
+            >
+            <span id="task-title-hint" class="field-hint">
+              Required. Enter a short, clear title for the task.
+            </span>
+          </div>
+
+          <div class="form-field">
+            <label for="task-description">Description</label>
+            <textarea
+              id="task-description"
+              name="description"
+              rows="3"
+              maxlength="500"
+              placeholder="Optional notes or details..."
+              aria-describedby="task-description-hint"
+            ></textarea>
+            <span id="task-description-hint" class="field-hint">
+              Optional. Add extra context if needed.
+            </span>
+          </div>
+
+          <div class="form-field">
+            <label for="task-category">
+              Category <span class="required-indicator" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="task-category"
+              name="category_id"
+              required
+              aria-describedby="task-category-hint"
+            >
+              <option value="">Select a category</option>
+            </select>
+            <span id="task-category-hint" class="field-hint">
+              Create a category first if the list is empty.
+            </span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="task-submit" class="btn btn-primary">
+              Add Task
+            </button>
+            <button type="button" id="cancel-edit" class="btn btn-secondary" hidden>
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card categories-card" aria-labelledby="categories-heading">
+        <div class="card-heading">
+          <div>
+            <h2 id="categories-heading">Categories</h2>
+            <p id="category-summary" class="card-subtitle">0 categories</p>
+          </div>
+        </div>
+
+        <form id="category-form" class="inline-form">
+          <label for="category-name" class="visually-hidden">New category name</label>
+          <input
+            type="text"
+            id="category-name"
+            name="name"
+            required
+            maxlength="80"
+            placeholder="e.g., University"
+            autocomplete="off"
+            enterkeyhint="done"
+          >
+          <button type="submit" id="category-submit" class="btn btn-primary">
+            Add Category
+          </button>
+        </form>
+
+        <ul id="category-list" class="category-list" aria-live="polite"></ul>
+      </section>
+    </div>
+
+    <section class="card list-card" aria-labelledby="list-heading">
+      <div class="list-header">
+        <div>
+          <h2 id="list-heading">Tasks</h2>
+          <p id="task-summary" class="task-summary">0 tasks</p>
+        </div>
+        <button type="button" id="refresh-tasks" class="btn btn-ghost">
+          Refresh
+        </button>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Task filters">
+        <div class="filter-group">
+          <label for="filter-category">Category</label>
+          <select id="filter-category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-status">Status</label>
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option value="false">Incomplete</option>
+            <option value="true">Completed</option>
+          </select>
+        </div>
+
+        <button type="button" id="clear-filters" class="btn btn-ghost">
+          Clear Filters
+        </button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <p id="empty-state" class="empty-state" hidden>
+        No tasks found. Add your first task using the form above.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Practical Assignment &ndash; Extended Task Manager &amp; Team Collaboration</p>
+      <p>Student ID 68899 &middot; Supabase REST API &middot; GitHub Pages</p>
+    </div>
+  </footer>
+</body>
+</html>
