@@ -595,6 +595,7 @@ async function handleCategorySubmit(event) {
   } finally {
     state.isBusy = false;
     elements.categorySubmit.disabled = false;
+    renderCategoryControls();
     elements.categoryName.focus();
   }
 }
