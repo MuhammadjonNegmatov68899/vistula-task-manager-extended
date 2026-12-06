@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Live task statistics for the Extended Task Manager, calculated from Supabase REST API data."
+  >
+  <title>Statistics | Extended Task Manager</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./supabase-client.js" defer></script>
+  <script src="./statistics.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-title-group">
+        <p class="eyebrow">Vistula University &middot; Practical Assignment</p>
+        <h1>Task Statistics</h1>
+        <p class="student-badge">
+          Student ID: <span id="student-id">68899</span>
+        </p>
+      </div>
+      <nav aria-label="Primary" class="header-nav">
+        <a class="nav-link" href="./index.html">Tasks</a>
+        <a class="nav-link is-active" href="./statistics.html" aria-current="page">Statistics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container app-main" tabindex="-1">
+    <div id="status-message" class="status-message is-info" role="status" aria-live="polite">
+      Loading statistics...
+    </div>
+
+    <section class="page-intro" aria-labelledby="stats-heading">
+      <div>
+        <h2 id="stats-heading">Live database overview</h2>
+        <p>
+          Every value on this page is retrieved from Supabase through the REST API
+          and recalculated when you press <strong>Refresh Statistics</strong>.
+        </p>
+        <p class="student-badge">
+          Implemented by student <span class="student-id-value">68899</span>.
+        </p>
+      </div>
+      <div class="stats-toolbar">
+        <button type="button" id="refresh-statistics" class="btn btn-primary">
+          Refresh Statistics
+        </button>
+        <span id="updated-at" class="updated-at">Not loaded yet</span>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Task summary">
+      <article class="stat-card is-total">
+        <p class="stat-label">Total tasks</p>
+        <p id="total-tasks" class="stat-value" aria-live="polite">&mdash;</p>
+        <p class="stat-note">Rows in the tasks table</p>
+      </article>
+
+      <article class="stat-card is-completed">
+        <p class="stat-label">Completed</p>
+        <p id="completed-tasks" class="stat-value" aria-live="polite">&mdash;</p>
+        <p class="stat-note">Tasks with completed = true</p>
+      </article>
+
+      <article class="stat-card is-incomplete">
+        <p class="stat-label">Incomplete</p>
+        <p id="incomplete-tasks" class="stat-value" aria-live="polite">&mdash;</p>
+        <p class="stat-note">Tasks with completed = false</p>
+      </article>
+
+      <article class="stat-card is-percent">
+        <p class="stat-label">Completed</p>
+        <p id="completion-percentage" class="stat-value" aria-live="polite">&mdash;</p>
+        <p class="stat-note">Share of all tasks</p>
+      </article>
+    </section>
+
+    <section class="card stats-section" aria-labelledby="category-stats-heading">
+      <div class="stats-section-header">
+        <div>
+          <h2 id="category-stats-heading">Tasks by category</h2>
+          <p id="category-stats-summary" class="card-subtitle">
+            Waiting for database data...
+          </p>
+        </div>
+      </div>
+
+      <ul id="category-stats" class="category-stats" aria-live="polite"></ul>
+    </section>
+
+    <div class="stats-actions">
+      <a class="nav-link" href="./index.html">Back to Task Manager</a>
+      <a class="nav-link" href="./info.json">Open info.json</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Practical Assignment &ndash; Extended Task Manager &amp; Team Collaboration</p>
+      <p>Student ID 68899 &middot; Live Supabase statistics</p>
+    </div>
+  </footer>
+</body>
+</html>
