@@ -45,9 +45,8 @@ in this new repository.
 - **Statistics page:** https://muhammadjonnegmatov68899.github.io/vistula-task-manager-extended/statistics.html
 - **Public app metadata:** https://muhammadjonnegmatov68899.github.io/vistula-task-manager-extended/info.json
 
-> GitHub Pages always serves on URLs; these links will only respond `200` once
-> the repository is deployed (see section 7). If you open them before
-> deployment, GitHub returns a `404`.
+> The site is deployed with GitHub Pages. The main page, statistics page and
+> `info.json` were verified with HTTP `200` on the public URLs.
 
 ## 5. GitHub Repository URL
 
@@ -304,4 +303,61 @@ project does not contain fabricated collaboration links.
 | `statistics.js` | Statistics calculation and refresh logic |
 | `info.json` | Public app metadata (studentId, applicationName, version) |
 | `database.sql` | Separate demonstration schema, tables, indexes, RLS, seed data |
+| `favicon.svg` | Browser tab icon shared by both pages |
 | `README.md` | This documentation |
+
+## 17. Verification and Testing
+
+Testing was performed against the deployed GitHub Pages site and the real
+Supabase project (dedicated schema `task_manager_extended`).
+
+### REST API checks
+
+| Request | Result |
+| :--- | :--- |
+| `GET /categories?select=*` | `200`, four seeded categories returned |
+| `POST /categories` | `201`, test category created and later removed |
+| `GET /tasks?select=*,categories(name)` | `200`, embedded `categories.name` present on every row |
+| `GET /tasks?category_id=eq.1` | `200`, three University tasks |
+| `GET /tasks?completed=eq.false` | `200`, four incomplete tasks |
+| `GET /tasks?category_id=eq.1&completed=eq.false` | `200`, two tasks (combined filter) |
+| `PATCH /tasks?id=eq.1` | `200`, `completed` changed to `true` and restored to `false` |
+| `POST /tasks` | `201`, test task created and deleted afterwards |
+| `DELETE /tasks?id=eq.7` | `200`, test task removed |
+
+### UI checks
+
+- Initial load: status message confirmed `6 task(s)` and `4 category(ies)`.
+- Category creation: `QA UI Category` appeared immediately in the category list
+  and in the task category dropdown.
+- Task creation: test task created with title, description and category.
+- Edit: title changed and category changed from *QA UI Category* to *Work*.
+- Completion: task toggled to completed and back; counters updated.
+- Filters: single category, single status, combined category + status, and the
+  empty-state message were all verified.
+- Delete: confirmation dialog shown; test task removed from Supabase.
+- Statistics: `6` total, `2` completed, `4` incomplete, `33.3%`, and per-category
+  counts `University 3`, `Work 1`, `Personal 1`, `Shopping 1`.
+- **Refresh Statistics** changed the timestamp and re-fetched the latest rows.
+- Responsive layout: 390×844 and 1280×800, no horizontal overflow.
+- Console/network: Supabase requests returned `200`/`201`; the only console
+  error was a missing `favicon.ico`, fixed by adding `favicon.svg`.
+
+### Bug found and fixed during testing
+
+After creating a category, the **Add Task** button remained disabled because
+controls were re-rendered while `state.isBusy` was still true. Fixed in
+`app.js` by re-rendering category controls after resetting the busy flag
+(commit `5634bf2`).
+
+### Test data cleanup
+
+All QA categories and tasks created during testing were deleted. The final
+demonstration database contains exactly the four seeded categories and six
+seeded tasks, plus the rows created by the user at runtime.
+
+### Pending external dependency
+
+The two required two-way team-collaboration Pull Requests cannot be tested
+until the partner's repository and Student ID are supplied. They are documented
+as pending in section 14 and are not represented as completed.
