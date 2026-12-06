@@ -262,8 +262,20 @@ main application header and works independently of the task list page.
 
 ## 14. Links to Pull Requests
 
-> Two-way team collaboration is part of this assignment. Links are only added
-> here once the Pull Requests actually exist and are merged.
+### Development Pull Request in this repository
+
+- **PR #1 – Add live Supabase statistics page** (merged):
+  https://github.com/MuhammadjonNegmatov68899/vistula-task-manager-extended/pull/1
+
+  This PR added `statistics.html` and `statistics.js`. It documents the
+  branch → review → merge workflow used for the project.
+
+### Required two-way team collaboration
+
+The assignment also requires one PR authored by a partner in this repository
+and one PR authored by this student in the partner's repository. Those links are
+only added after the partner's repository and account are confirmed, so the
+project does not contain fabricated collaboration links.
 
 - **Incoming merged Pull Request** (partner contribution to this repository):
   `PENDING_INCOMING_PR_LINK`
