@@ -32,24 +32,43 @@ function setStatsStatus(message, type = "info") {
   }
 }
 
+async function fetchAllRows(table, query) {
+  const pageSize = 500;
+  const results = [];
+  let offset = 0;
+
+  while (true) {
+    const rows = await statsState.client.select(
+      table,
+      `${query}&limit=${pageSize}&offset=${offset}`
+    );
+
+    if (!Array.isArray(rows)) {
+      throw new Error("Invalid statistics response.");
+    }
+
+    if (rows.length === 0) break;
+
+    results.push(...rows);
+    offset += rows.length;
+  }
+
+  return results;
+}
+
 async function fetchCategories() {
-  const client = statsState.client;
-  const rows = await client.select(
-    client.categoriesTable,
-    "select=*&order=name.asc"
+  return fetchAllRows(
+    statsState.client.categoriesTable,
+    "select=*&order=name.asc,id.asc"
   );
-  return Array.isArray(rows) ? rows : [];
 }
 
 async function fetchTasks() {
-  const client = statsState.client;
-  const rows = await client.select(
-    client.tasksTable,
+  return fetchAllRows(
+    statsState.client.tasksTable,
     "select=id,title,completed,category_id,categories(name)&order=id.asc"
   );
-  return Array.isArray(rows) ? rows : [];
 }
-
 function formatPercentage(completed, total) {
   if (total === 0) return "0%";
   const value = (completed / total) * 100;
@@ -120,7 +139,12 @@ function renderCategoryRows(rows, totalTasks) {
 
     const count = document.createElement("span");
     count.className = "category-stat-count";
-    count.textContent = `${row.count} ${row.count === 1 ? "task" : "tasks"}`;
+    const incomplete = row.count - row.completed;
+    const percentage = formatPercentage(row.completed, row.count);
+
+    count.textContent =
+      `${row.count} tasks | ${row.completed} completed | ` +
+      `${incomplete} incomplete | ${percentage} complete`;
 
     const track = document.createElement("div");
     track.className = "progress-track";
