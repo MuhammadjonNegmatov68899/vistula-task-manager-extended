@@ -278,7 +278,8 @@ through the GitHub API on 2026-12-08.
 
 - **Incoming merged Pull Request** (partner contribution to this repository):
   https://github.com/MuhammadjonNegmatov68899/vistula-task-manager-extended/pull/2
-  Author: Imam Hossain (Student ID `73947`), merged 2026-12-08. It adds
+  Author: `vistula-team-project-73947` (Imam Hossain, Student ID `73947`),
+  merged 2026-12-08. It adds
   pagination and a per-category completed/incomplete/percentage breakdown to
   `statistics.html` and `statistics.js`.
 - **Outgoing merged Pull Request** (this student's contribution to the
