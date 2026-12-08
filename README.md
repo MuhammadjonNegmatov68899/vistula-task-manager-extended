@@ -141,8 +141,9 @@ Constraints, indexes and RLS applied by `database.sql`:
 - Indexes on `tasks(category_id)`, `tasks(completed)` and
   `tasks(category_id, completed)` for fast single and combined filters.
 - Unique index on `categories(name)`.
-- RLS enabled with public demonstration `SELECT`/`INSERT`/`UPDATE`/`DELETE`
-  policies for the `anon` and `authenticated` roles.
+- RLS enabled with public demonstration policies for the `anon` and
+  `authenticated` roles: `SELECT` and `INSERT` on `categories`;
+  `SELECT`, `INSERT`, `UPDATE` and `DELETE` on `tasks`.
 
 ## 9. Explanation of Primary and Foreign Keys
 
@@ -253,7 +254,8 @@ retrieves **live** data via the REST API. It displays:
 - Incomplete tasks
 - Percentage of completed tasks
 - Number of tasks in each category (with a progress bar)
-- The Student ID (`68899`) of the implementing student
+- The Student ID of the original statistics-page implementer (`68899`) and the
+  partner's Student ID (`73947`) for the enhancement
 
 Nothing is hardcoded. A **"Refresh Statistics"** button re-fetches the latest
 records and recalculates every value on demand. The page is linked from the
@@ -267,28 +269,36 @@ main application header and works independently of the task list page.
   https://github.com/MuhammadjonNegmatov68899/vistula-task-manager-extended/pull/1
 
   This PR added `statistics.html` and `statistics.js`. It documents the
-  branch → review → merge workflow used for the project.
+  branch → pull request → merge workflow used for the project.
 
 ### Required two-way team collaboration
 
-The assignment also requires one PR authored by a partner in this repository
-and one PR authored by this student in the partner's repository. Those links are
-only added after the partner's repository and account are confirmed, so the
-project does not contain fabricated collaboration links.
+Both collaboration Pull Requests are merged; the merge status was verified
+through the GitHub API on 2026-12-08.
 
 - **Incoming merged Pull Request** (partner contribution to this repository):
-  `PENDING_INCOMING_PR_LINK`
+  https://github.com/MuhammadjonNegmatov68899/vistula-task-manager-extended/pull/2
+  Author: `vistula-team-project-73947` (Imam Hossain, Student ID `73947`),
+  merged 2026-12-08. It adds
+  pagination and a per-category completed/incomplete/percentage breakdown to
+  `statistics.html` and `statistics.js`.
 - **Outgoing merged Pull Request** (this student's contribution to the
-  partner's repository): `PENDING_OUTGOING_PR_LINK`
+  partner's repository):
+  https://github.com/vistula-team-project-73947/vistula-task-manager/pull/1
+  Author: Muhammadjon Negmatov (Student ID `68899`), merged 2026-12-08. It adds
+  `contribution.html` and `contribution.json` (`contributorStudentId: "68899"`)
+  to the partner's repository.
 
 ## 15. Individual Contributions
 
 | Student | Student ID | Contribution |
 | :--- | :--- | :--- |
-| Muhammadjon Negmatov | `68899` | Base task manager, categories, filters, statistics integration, deployment, documentation |
+| Muhammadjon Negmatov | `68899` | Base task manager, categories, filters, created the statistics page (PR #1), deployment, documentation, and the outgoing contribution page in the partner's repository (PR #1) |
+| Imam Hossain | `73947` | Incoming PR #2: statistics pagination and per-category completed/incomplete/percentage breakdown |
 
-> The reciprocal statistics contribution to the partner's repository and the
-> partner's statistics contribution to this repository are tracked in section 14.
+> The statistics page itself was introduced in this repository by PR #1
+> (author `68899`) and extended by the partner in PR #2. Both collaboration
+> PRs are merged; the exact scope of each PR is listed above.
 
 ## 16. File Map
 
@@ -356,8 +366,27 @@ All QA categories and tasks created during testing were deleted. The final
 demonstration database contains exactly the four seeded categories and six
 seeded tasks, plus the rows created by the user at runtime.
 
-### Pending external dependency
+### Team collaboration verification
 
-The two required two-way team-collaboration Pull Requests cannot be tested
-until the partner's repository and Student ID are supplied. They are documented
-as pending in section 14 and are not represented as completed.
+- **Incoming PR #2** in this repository: `state: MERGED`,
+  `mergedAt: 2026-12-08T21:18:27Z`. It modifies `statistics.html` and
+  `statistics.js`; it extends the page created in PR #1 rather than creating the
+  file from scratch.
+- **Outgoing PR #1** in the partner's repository: `state: MERGED`,
+  `mergedAt: 2026-12-08T21:03:26Z`. It adds `contribution.html` and
+  `contribution.json` with `contributorStudentId: "68899"`.
+
+### Final pre-submission audit (2026-12-08)
+
+- All three public URLs (`/`, `/statistics.html`, `/info.json`) returned HTTP
+  `200` from GitHub Pages.
+- Live REST requests returned HTTP `200` for categories, joined tasks, the
+  category filter, the completion filter and the combined filter; the joined
+  payload contained `categories.name` on every task.
+- A temporary task was created, edited (title and category changed), toggled to
+  completed, and deleted through the deployed UI. All requests returned
+  `200`/`201`, and the test row was removed afterwards.
+- The statistics page rendered `6` total, `2` completed, `4` incomplete,
+  `33.3%`, and the correct per-category counts. **Refresh Statistics**
+  re-fetched the data and changed the timestamp.
+- No JavaScript console warnings or errors were observed on either page.
